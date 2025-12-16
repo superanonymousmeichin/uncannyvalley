@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question</title>
+
+<!-- Cute font -->
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: #ffb6c1;
+        color: #5a2a3a;
+        font-family: 'Comic Neue', cursive;
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .container {
+        width: 600px;
+    }
+
+    h1, p {
+        margin: 18px 0;
+    }
+
+    button {
+        background: none;
+        border: none;
+        color: #7a2f4f;
+        font-size: 22px;
+        cursor: pointer;
+        margin: 10px 0;
+        font-family: 'Comic Neue', cursive;
+        transition: transform 0.15s, color 0.15s;
+    }
+
+    button:hover {
+        color: #ff4d8d;
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .pink {
+        color: #ff2f7a;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- QUESTION 1 -->
+    <div id="q1">
+        <h1>Do you like furries / femboys?</h1>
+
+        <button onclick="yes1()">Yes</button>
+        <button onclick="no1()">No...</button>
+        <button onclick="maybe()">May be</button>
+        <button onclick="noAnswer()">I'm not gonna answer this shit</button>
+    </div>
+
+    <!-- YES RESULT -->
+    <div id="yes1" class="hidden">
+        <p>No surprise.</p>
+        <p>I knew it from the start.</p>
+        <button onclick="back()">Back &lt;&lt;</button>
+    </div>
+
+    <!-- NO RESULT -->
+    <div id="no1" class="hidden">
+        <p>Your answer is: no way.</p>
+        <p>
+            I'm so in love with femboys and furries.<br>
+            They are fluffy and juicy pawaaaaaaa.
+        </p>
+        <p id="slowNasty"></p>
+        <button onclick="back()">Back &lt;&lt;</button>
+    </div>
+
+    <!-- MAYBE RESULT -->
+    <div id="maybe" class="hidden">
+        <p>May be?</p>
+        <p>Well.. you're wild.</p>
+        <p>Just like me.</p>
+        <button onclick="back()">Back &lt;&lt;</button>
+    </div>
+
+    <!-- ANOTHER QUESTION -->
+    <div id="another" class="hidden">
+        <p>Then another question?</p>
+        <button onclick="bothYes()">Yes</button>
+        <button onclick="bothYes()">Yes</button>
+    </div>
+
+    <!-- LIKE ME QUESTION -->
+    <div id="likeMe" class="hidden">
+        <p id="typingLikeMe" class="pink"></p>
+        <button onclick="ending()">Yes</button>
+        <button onclick="ending()">Yes</button>
+    </div>
+
+    <!-- ENDING -->
+    <div id="ending" class="hidden pink">
+        <p>ahh.. i like you too &gt;&lt;</p>
+        <p>and .. there's no turning back , you're stuck with me</p>
+    </div>
+
+</div>
+
+<script>
+    function hideAll() {
+        document.querySelectorAll(".container > div").forEach(div => {
+            div.classList.add("hidden");
+        });
+    }
+
+    function back() {
+        hideAll();
+        document.getElementById("q1").classList.remove("hidden");
+        document.getElementById("slowNasty").textContent = "";
+    }
+
+    function yes1() {
+        hideAll();
+        document.getElementById("yes1").classList.remove("hidden");
+    }
+
+    function no1() {
+        hideAll();
+        document.getElementById("no1").classList.remove("hidden");
+        slowType("you're so nasty.....", "slowNasty", 80);
+    }
+
+    function maybe() {
+        hideAll();
+        document.getElementById("maybe").classList.remove("hidden");
+    }
+
+    function noAnswer() {
+        hideAll();
+        document.getElementById("another").classList.remove("hidden");
+    }
+
+    function bothYes() {
+        hideAll();
+        document.getElementById("likeMe").classList.remove("hidden");
+        slowType("then ... do you like me ?", "typingLikeMe", 100);
+    }
+
+    function ending() {
+        hideAll();
+        document.getElementById("ending").classList.remove("hidden");
+    }
+
+    function slowType(text, elementId, speed) {
+        const el = document.getElementById(elementId);
+        el.textContent = "";
+        let i = 0;
+
+        function type() {
+            if (i < text.length) {
+                el.textContent += text[i];
+                i++;
+                setTimeout(type, speed);
+                speed += 15;
+            }
+        }
+        type();
+    }
+</script>
+
+</body>
+</html>

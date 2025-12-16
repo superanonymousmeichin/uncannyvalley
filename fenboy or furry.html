@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question Game</title>
+
+<style>
+    body {
+        background: #0b0b0b;
+        color: #f2f2f2;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        width: 500px;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 30px;
+    }
+
+    .options button,
+    .back-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background: #222;
+        color: #f2f2f2;
+        transition: background 0.2s;
+    }
+
+    .options button:hover,
+    .back-btn:hover {
+        background: #444;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .slow-text {
+        margin-top: 15px;
+        font-style: italic;
+        opacity: 0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- QUESTION -->
+    <div id="question">
+        <h1>Do you like furries / femboys?</h1>
+
+        <div class="options">
+            <button onclick="answerYes()">Yes</button>
+            <button onclick="answerNo()">No...</button>
+            <button onclick="answerNothing()">Maybe?</button>
+            <button onclick="answerNothing()">I refuse to answer</button>
+        </div>
+    </div>
+
+    <!-- YES RESULT -->
+    <div id="yesResult" class="hidden">
+        <h1>No surprise.</h1>
+        <p>I knew it from the start.</p>
+        <button class="back-btn" onclick="goBack()">Back &lt;&lt;</button>
+    </div>
+
+    <!-- NO RESULT -->
+    <div id="noResult" class="hidden">
+        <h1>Your answer is: no way....</h1>
+        <p>no way I'm so in love with femboys and furries. They are fluffy and juicy pawaaaaaaa.</p>
+        <div id="slowText" class="slow-text"></div>
+        <button class="back-btn" onclick="goBack()">Back &lt;&lt;</button>
+    </div>
+<!-- MAYBE? -->
+</div>
+
+<script>
+    function hideAll() {
+        document.getElementById("question").classList.add("hidden");
+        document.getElementById("yesResult").classList.add("hidden");
+        document.getElementById("noResult").classList.add("hidden");
+    }
+
+    function answerYes() {
+        hideAll();
+        document.getElementById("yesResult").classList.remove("hidden");
+    }
+
+    function answerNo() {
+        hideAll();
+        document.getElementById("noResult").classList.remove("hidden");
+        startSlowText();
+    }
+
+    function answerNothing() {
+        alert("Interesting choice... but it changes nothing.");
+    }
+
+    function goBack() {
+        hideAll();
+        document.getElementById("question").classList.remove("hidden");
+        document.getElementById("slowText").textContent = "";
+    }
+
+    function startSlowText() {
+        const text = "you're so nasty.....";
+        const element = document.getElementById("slowText");
+        element.textContent = "";
+        let index = 0;
+        let delay = 80;
+
+        function typeChar() {
+            if (index < text.length) {
+                element.textContent += text[index];
+                index++;
+                delay += 20; // slow down gradually
+                setTimeout(typeChar, delay);
+            }
+        }
+
+        typeChar();
+    }
+</script>
+
+</body>
+</html>

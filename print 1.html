@@ -1,0 +1,125 @@
+<script>
+    const container = document.getElementById("container");
+    
+    let step = 0; 
+    // 0 = after firstBlock
+    // 1 = secondBlock typing
+    // 2 = thirdBlock typing
+    
+    let typing = false;
+    let charIndex = 0;
+    
+    /* ===== CONTENT ===== */
+    
+    const firstBlock = [
+        "i got muted",
+        "so i found another way..",
+        "(i mean it's kinda cool.)",
+        "(back to my depression eras now since everything requires.",
+        'i think ".css" matching with you a lot >>',
+        "but that's not the point here."
+    ];
+    
+    const secondBlock = [
+        `"knock knock...?"`,
+        `"it's Mei!!! , happy birthday to you , Urie"`
+    ];
+    
+    const thirdBlock = [
+        "you have done great",
+        "cherish every happy moment you have."
+    ];
+    
+    /* ===== TYPE FUNCTION ===== */
+    
+    function typeLine(text, delayAfter = 0, callback) {
+        typing = true;
+        charIndex = 0;
+    
+        const line = document.createElement("div");
+        line.className = "line";
+        container.appendChild(line);
+    
+        function typingEffect() {
+            if (charIndex < text.length) {
+                line.textContent += text.charAt(charIndex);
+                charIndex++;
+                setTimeout(typingEffect, 60);
+            } else {
+                line.classList.remove("line");
+                typing = false;
+                if (callback) setTimeout(callback, delayAfter);
+            }
+        }
+        typingEffect();
+    }
+    
+    /* ===== FIRST BLOCK AUTO ===== */
+    
+    setTimeout(runFirstBlock, 1500);
+    
+    function runFirstBlock() {
+        let i = 0;
+        function next() {
+            if (i < firstBlock.length) {
+                let delay = firstBlock[i].includes("cool") ? 2000 : 0;
+                typeLine(firstBlock[i], delay, () => {
+                    i++;
+                    next();
+                });
+            }
+        }
+        next();
+    }
+    
+    /* ===== BUTTON ===== */
+    
+    function showButton() {
+        const box = document.createElement("div");
+        box.id = "buttonBox";
+    
+        const btn = document.createElement("button");
+        btn.textContent = "who's there";
+    
+        btn.onclick = (e) => {
+            e.stopPropagation();
+            box.remove();
+            typeLine(secondBlock[1], 800, () => {
+                step = 2;
+            });
+        };
+    
+        box.appendChild(btn);
+        container.appendChild(box);
+    }
+    
+    /* ===== CLICK FLOW ===== */
+    
+    document.body.addEventListener("click", () => {
+        if (typing) return;
+    
+        // Move to secondBlock
+        if (step === 0) {
+            container.innerHTML = "";
+            step = 1;
+            typeLine(secondBlock[0], 600, showButton);
+            return;
+        }
+    
+        // Third block typing
+        if (step === 2) {
+            let i = 0;
+            function next() {
+                if (i < thirdBlock.length) {
+                    typeLine(thirdBlock[i], 800, () => {
+                        i++;
+                        next();
+                    });
+                }
+            }
+            step = 3; // prevent re-run
+            next();
+        }
+    });
+    </script>
+    </html>
